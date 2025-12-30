@@ -1,0 +1,218 @@
+PS C:\telu\tugas15awan> docker-compose down
+time="2025-12-30T16:13:03+07:00" level=warning msg="C:\\telu\\tugas15awan\\docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+[+] Running 5/5
+ ✔ Container tugas15awan-nginx-1  Removed                                          1.7s 
+ ✔ Container tugas15awan-app-3    Removed                                          2.0s 
+ ✔ Container tugas15awan-app-1    Removed                                          1.9s 
+ ✔ Container tugas15awan-app-2    Removed                                          1.4s 
+ ✔ Network tugas15awan_default    Removed                                          0.4s 
+PS C:\telu\tugas15awan> docker-compose up --build --scale app=3
+time="2025-12-30T16:13:16+07:00" level=warning msg="C:\\telu\\tugas15awan\\docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+[+] Building 6.0s (12/12) FINISHED
+ => [internal] load local bake definitions                                         0.0s
+ => => reading from stdin 502B                                                     0.0s
+ => [internal] load build definition from Dockerfile                               0.1s
+ => => transferring dockerfile: 167B                                               0.1s
+ => [internal] load metadata for docker.io/library/node:18-alpine                  3.5s 
+ => [internal] load .dockerignore                                                  0.0s
+ => => transferring context: 2B                                                    0.0s 
+ => [1/5] FROM docker.io/library/node:18-alpine@sha256:8d6421d663b4c28fd3ebc49833  0.1s
+ => => resolve docker.io/library/node:18-alpine@sha256:8d6421d663b4c28fd3ebc49833  0.1s
+ => [internal] load build context                                                  0.2s 
+ => => transferring context: 12.90kB                                               0.2s
+ => CACHED [2/5] WORKDIR /app                                                      0.0s 
+ => CACHED [3/5] COPY package.json .                                               0.0s 
+ => CACHED [4/5] RUN npm install                                                   0.0s 
+ => [5/5] COPY . .                                                                 0.3s
+ => exporting to image                                                             0.4s 
+ => => exporting layers                                                            0.2s
+ => => exporting manifest sha256:3e3a0a6c51320588004432af8f3362132848d6ad395f3acd  0.0s 
+ => => exporting config sha256:4ff632303f51875ba3c659dd21c18a3b9afdb9be723a3f6300  0.0s 
+ => => exporting attestation manifest sha256:66deee52c4f9bcc3e46b29381e4b883ddbe6  0.0s 
+ => => exporting manifest list sha256:76c719290dcd736cacd587edea5c1e9b8c5c748dca8  0.0s
+ => => naming to docker.io/library/tugas15awan-app:latest                          0.0s 
+ => => unpacking to docker.io/library/tugas15awan-app:latest                       0.0s 
+ => resolving provenance for metadata file                                         0.0s
+[+] Running 6/6
+ ✔ tugas15awan-app                Built                                            0.0s 
+ ✔ Network tugas15awan_default    Created                                          0.1s 
+ ✔ Container tugas15awan-app-3    Created                                          0.4s 
+ ✔ Container tugas15awan-app-1    Created                                          0.5s 
+ ✔ Container tugas15awan-app-2    Created                                          0.5s 
+ ✔ Container tugas15awan-nginx-1  Created                                          0.3s 
+Attaching to app-1, app-2, app-3, nginx-1
+app-1  |
+app-1  | > tugas15-cloud@1.0.0 start
+app-1  | > node index.js
+app-1  |                                                                                
+app-2  |                                                                                
+app-2  | > tugas15-cloud@1.0.0 start
+app-2  | > node index.js
+app-2  | 
+app-2  | App listening on port 3000 - Instance: ec33ea130fdc
+app-1  | App listening on port 3000 - Instance: 5e372a4cb418
+app-3  |                                                                                
+app-3  | > tugas15-cloud@1.0.0 start
+app-3  | > node index.js
+app-3  | 
+nginx-1  | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+nginx-1  | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+nginx-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh                                                                                
+nginx-1  | 10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+app-3    | App listening on port 3000 - Instance: cdcf985d0277
+nginx-1  | 10-listen-on-ipv6-by-default.sh: info: Enabled listen on IPv6 in /etc/nginx/conf.d/default.conf
+nginx-1  | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+nginx-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh                                                                                    
+nginx-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh                                                                                    
+nginx-1  | /docker-entrypoint.sh: Configuration complete; ready for start up
+app-3    | [2025-12-30T09:15:13.485Z] Request handled by cdcf985d0277                   
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:15:13 +0000] "GET / HTTP/1.1" 200 6442 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-1    | [2025-12-30T09:15:13.557Z] Request handled by 5e372a4cb418
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:15:13 +0000] "GET /style.css HTTP/1.1" 200 5137 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-2    | [2025-12-30T09:15:14.831Z] Request handled by ec33ea130fdc
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:15:14 +0000] "GET /favicon.ico HTTP/1.1" 404 150 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-3    | [2025-12-30T09:15:17.324Z] Request handled by cdcf985d0277
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:15:17 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-1    | [2025-12-30T09:15:19.790Z] Request handled by 5e372a4cb418
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:15:19 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-2    | [2025-12-30T09:15:20.601Z] Request handled by ec33ea130fdc
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:15:20 +0000] "GET /api HTTP/1.1" 200 105 "http
+
+
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:15:20 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-3    | [2025-12-30T09:15:20.806Z] Request handled by cdcf985d0277
+app-1    | [2025-12-30T09:15:21.011Z] Request handled by 5e372a4cb418                   
+
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:15:21 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-2    | [2025-12-30T09:15:21.188Z] Request handled by ec33ea130fdc                   
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:15:21 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:15:21 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-3    | [2025-12-30T09:15:21.373Z] Request handled by cdcf985d0277
+app-1    | [2025-12-30T09:15:21.556Z] Request handled by 5e372a4cb418
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:15:21 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+
+                                                                                        
+
+
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:15:21 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-2    | [2025-12-30T09:15:21.727Z] Request handled by ec33ea130fdc
+app-3    | [2025-12-30T09:15:21.926Z] Request handled by cdcf985d0277                   
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:15:21 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-1    | [2025-12-30T09:15:22.107Z] Request handled by 5e372a4cb418                   
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:15:22 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-2    | [2025-12-30T09:15:22.318Z] Request handled by ec33ea130fdc                   
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:15:22 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-3    | [2025-12-30T09:15:22.483Z] Request handled by cdcf985d0277                   
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:15:22 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-1    | [2025-12-30T09:15:22.649Z] Request handled by 5e372a4cb418
+
+                                                                                        
+                                                                                        
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:15:22 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-2    | [2025-12-30T09:15:23.718Z] Request handled by ec33ea130fdc
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:15:23 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-3    | [2025-12-30T09:15:24.212Z] Request handled by cdcf985d0277                   
+
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:15:24 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-1    | [2025-12-30T09:15:24.713Z] Request handled by 5e372a4cb418                   
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:15:24 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-2    | [2025-12-30T09:15:25.217Z] Request handled by ec33ea130fdc
+
+                                                                                        
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:15:25 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-3    | [2025-12-30T09:15:25.710Z] Request handled by cdcf985d0277
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:15:25 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-1    | [2025-12-30T09:15:26.210Z] Request handled by 5e372a4cb418                   
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:15:26 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-2    | [2025-12-30T09:15:26.710Z] Request handled by ec33ea130fdc                   
+
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:15:26 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-3    | [2025-12-30T09:15:27.210Z] Request handled by cdcf985d0277                   
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:15:27 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:15:27 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-2    | [2025-12-30T09:15:28.216Z] Request handled by ec33ea130fdc                   
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:15:28 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-3    | [2025-12-30T09:15:28.709Z] Request handled by cdcf985d0277                   
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:15:28 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+                                                                                        
+
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:15:29 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-1    | [2025-12-30T09:15:29.219Z] Request handled by 5e372a4cb418
+                                                                                        
+                                                                                        
+
+
+app-2    | [2025-12-30T09:15:29.714Z] Request handled by ec33ea130fdc
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:15:29 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+v View in Docker Desktop   o View Config   w Enable Watch                               
+
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:15:30 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-3    | [2025-12-30T09:15:30.213Z] Request handled by cdcf985d0277
+                                                                                        
+
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:15:44 +0000] "GET / HTTP/1.1" 304 0 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-1    | [2025-12-30T09:15:44.853Z] Request handled by 5e372a4cb418
+                                                                                        
+
+app-2    | [2025-12-30T09:15:44.896Z] Request handled by ec33ea130fdc
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:15:44 +0000] "GET /style.css HTTP/1.1" 304 0 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+
+                                                                                        
+app-3    | [2025-12-30T09:16:04.070Z] Request handled by cdcf985d0277
+
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:16:04 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-1    | [2025-12-30T09:16:04.570Z] Request handled by 5e372a4cb418                   
+
+
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:16:04 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-2    | [2025-12-30T09:16:05.071Z] Request handled by ec33ea130fdc
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:16:05 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-3    | [2025-12-30T09:16:05.582Z] Request handled by cdcf985d0277                   
+
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:16:05 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-1    | [2025-12-30T09:16:06.084Z] Request handled by 5e372a4cb418                   
+
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:16:06 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-2    | [2025-12-30T09:16:06.579Z] Request handled by ec33ea130fdc                   
+
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:16:06 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-3    | [2025-12-30T09:16:07.079Z] Request handled by cdcf985d0277
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:16:07 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+
+                                                                                        
+
+
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:16:07 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-1    | [2025-12-30T09:16:07.581Z] Request handled by 5e372a4cb418
+
+
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:16:08 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-2    | [2025-12-30T09:16:08.077Z] Request handled by ec33ea130fdc
+app-3    | [2025-12-30T09:16:08.574Z] Request handled by cdcf985d0277                   
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:16:08 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-1    | [2025-12-30T09:16:09.084Z] Request handled by 5e372a4cb418                   
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:16:09 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-2    | [2025-12-30T09:16:09.569Z] Request handled by ec33ea130fdc
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:16:09 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+
+                                                                                        
+
+
+app-3    | [2025-12-30T09:16:10.069Z] Request handled by cdcf985d0277
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:16:10 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:16:10 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-1    | [2025-12-30T09:16:10.577Z] Request handled by 5e372a4cb418
+                                                                                        
+
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:16:11 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-2    | [2025-12-30T09:16:11.085Z] Request handled by ec33ea130fdc
+app-3    | [2025-12-30T09:16:11.579Z] Request handled by cdcf985d0277
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:16:11 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+                                                                                        
+
+app-1    | [2025-12-30T09:16:12.070Z] Request handled by 5e372a4cb418
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:16:12 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+v View in Docker Desktop   o View Config   w Enable Watch                               
+
+nginx-1  | 172.18.0.1 - - [30/Dec/2025:09:16:12 +0000] "GET /api HTTP/1.1" 200 105 "http://localhost/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+app-2    | [2025-12-30T09:16:12.583Z] Request handled by ec33ea130fdc

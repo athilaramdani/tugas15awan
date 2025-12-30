@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Load Balancer Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚡ Distributed System Monitor</h1>
+            <p>Real-time Load Balancing Visualization</p>
+        </header>
+
+        <main>
+            <div class="stats-grid">
+                <div class="card stat-card">
+                    <h3>Total Requests</h3>
+                    <div class="value" id="total-req">0</div>
+                </div>
+                <div class="card stat-card">
+                    <h3>Active Instances</h3>
+                    <div class="value" id="active-instances">0</div>
+                </div>
+                <div class="card stat-card">
+                    <h3>Last Responder</h3>
+                    <div class="value highlight" id="last-responder">-</div>
+                </div>
+            </div>
+
+            <div class="visualization-area">
+                <h2>Server Clusters</h2>
+                <div class="servers-container" id="servers-container">
+                    <!-- Server nodes will be injected here -->
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="send-req-btn" class="btn primary">
+                    <span>🚀</span> Send Single Request
+                </button>
+                <button id="auto-req-btn" class="btn secondary">
+                    <span>🔄</span> Start Auto-Traffic
+                </button>
+            </div>
+
+            <div class="log-area">
+                <h3>Activity Log</h3>
+                <div class="log-window" id="log-window">
+                    <div class="log-entry system">System initialized. Ready to monitor.</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const API_URL = '/api';
+        const serversContainer = document.getElementById('servers-container');
+        const logWindow = document.getElementById('log-window');
+        const lastResponderEl = document.getElementById('last-responder');
+        const totalReqEl = document.getElementById('total-req');
+        const activeInstancesEl = document.getElementById('active-instances');
+        const sendBtn = document.getElementById('send-req-btn');
+        const autoBtn = document.getElementById('auto-req-btn');
+
+        let requestCount = 0;
+        let knownServers = new Set();
+        let autoTrafficInterval = null;
+
+        // Sound effect (optional, keep it silent but visual)
+        
+        function createServerNode(id) {
+            const node = document.createElement('div');
+            node.className = 'server-node';
+            node.id = `server-${id}`;
+            node.innerHTML = `
+                <div class="icon">🖥️</div>
+                <div class="server-id">${id}</div>
+                <div class="status-dot"></div>
+                <div class="req-count">Req: 0</div>
+            `;
+            serversContainer.appendChild(node);
+            
+            // Animation for new server
+            node.animate([
+                { transform: 'scale(0.8)', opacity: 0 },
+                { transform: 'scale(1)', opacity: 1 }
+            ], { duration: 300, easing: 'ease-out' });
+        }
+
+        function updateServerStats(id) {
+            // Add server if new
+            if (!knownServers.has(id)) {
+                knownServers.add(id);
+                createServerNode(id);
+                activeInstancesEl.textContent = knownServers.size;
+                log(`New instance discovered: ${id}`, 'success');
+            }
+
+            // Highlght server
+            const serverNode = document.getElementById(`server-${id}`);
+            serverNode.classList.remove('active');
+            void serverNode.offsetWidth; // Trigger reflow
+            serverNode.classList.add('active');
+
+            // Update individual count
+            const countEl = serverNode.querySelector('.req-count');
+            const currentCount = parseInt(countEl.textContent.split(' ')[1]) || 0;
+            countEl.textContent = `Req: ${currentCount + 1}`;
+        }
+
+        function log(msg, type = 'info') {
+            const div = document.createElement('div');
+            div.className = `log-entry ${type}`;
+            const time = new Date().toLocaleTimeString();
+            div.textContent = `[${time}] ${msg}`;
+            logWindow.prepend(div);
+            
+            // Limit logs
+            if (logWindow.children.length > 20) {
+                logWindow.lastElementChild.remove();
+            }
+        }
+
+        async function sendRequest() {
+            try {
+                const start = performance.now();
+                const res = await fetch(API_URL);
+                const data = await res.json();
+                const duration = Math.round(performance.now() - start);
+
+                requestCount++;
+                totalReqEl.textContent = requestCount;
+                lastResponderEl.textContent = data.instanceId;
+
+                updateServerStats(data.instanceId);
+                log(`Response from ${data.instanceId} in ${duration}ms`);
+            } catch (err) {
+                log(`Request failed: ${err.message}`, 'error');
+            }
+        }
+
+        sendBtn.addEventListener('click', sendRequest);
+
+        autoBtn.addEventListener('click', () => {
+            if (autoTrafficInterval) {
+                clearInterval(autoTrafficInterval);
+                autoTrafficInterval = null;
+                autoBtn.innerHTML = '<span>🔄</span> Start Auto-Traffic';
+                autoBtn.classList.remove('active');
+                log('Auto-traffic stopped.', 'system');
+            } else {
+                autoTrafficInterval = setInterval(sendRequest, 500); // 2 requests per second
+                autoBtn.innerHTML = '<span>⏹️</span> Stop Auto-Traffic';
+                autoBtn.classList.add('active');
+                log('Auto-traffic started.', 'system');
+            }
+        });
+    </script>
+</body>
+</html>

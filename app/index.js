@@ -9,7 +9,10 @@ app.use((req, res, next) => {
     next();
 });
 
-app.get('/', (req, res) => {
+// Middleware to serve static files for the UI
+app.use(express.static('public'));
+
+app.get('/api', (req, res) => {
     // Artificial delay to simulate processing if needed (optional)
     // const start = Date.now();
     // while (Date.now() - start < 100) {} 

@@ -3,7 +3,7 @@ import concurrent.futures
 import time
 from collections import Counter
 
-URL = "http://localhost/"
+URL = "http://localhost/api"
 TOTAL_REQUESTS = 100
 CONCURRENT_THREADS = 10
 
